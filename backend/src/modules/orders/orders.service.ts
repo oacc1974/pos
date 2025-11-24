@@ -132,7 +132,7 @@ export class OrdersService {
   }
 
   async removeItem(tenantId: string, id: string, itemId: string): Promise<Order> {
-    const order = await this.findOne(tenantId, id);
+    const order: any = await this.findOne(tenantId, id);
 
     if (order.status === 'paid' || order.status === 'cancelled') {
       throw new BadRequestException('Cannot remove items from paid or cancelled order');
