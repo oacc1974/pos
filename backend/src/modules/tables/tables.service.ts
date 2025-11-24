@@ -169,7 +169,7 @@ export class TablesService {
   }
 
   async splitTable(tenantId: string, mainTableId: string): Promise<Table> {
-    const mainTable = await this.findOne(tenantId, mainTableId);
+    const mainTable: any = await this.findOne(tenantId, mainTableId);
 
     if (!mainTable.mergedWith || mainTable.mergedWith.length === 0) {
       throw new BadRequestException('Table is not merged');
@@ -183,7 +183,7 @@ export class TablesService {
 
     // Actualizar la mesa principal
     mainTable.mergedWith = [];
-    mainTable.status = 'available';
+    mainTable.status = 'available' as any;
 
     return mainTable.save();
   }

@@ -74,17 +74,17 @@ export class DashboardService {
       })
       .exec();
 
-    const totalSales = receipts.reduce((sum, r) => sum + r.total, 0);
-    const totalTax = receipts.reduce((sum, r) => sum + r.tax, 0);
-    const totalTips = receipts.reduce((sum, r) => sum + (r.tip || 0), 0);
+    const totalSales = receipts.reduce((sum, r: any) => sum + r.total, 0);
+    const totalTax = receipts.reduce((sum, r: any) => sum + r.tax, 0);
+    const totalTips = receipts.reduce((sum, r: any) => sum + (r.tip || 0), 0);
     const averageTicket = receipts.length > 0 ? totalSales / receipts.length : 0;
 
-    const byPaymentMethod = receipts.reduce((acc, r) => {
+    const byPaymentMethod = receipts.reduce((acc: any, r: any) => {
       acc[r.paymentMethod] = (acc[r.paymentMethod] || 0) + r.total;
       return acc;
     }, {});
 
-    const dailySales = receipts.reduce((acc, r) => {
+    const dailySales = receipts.reduce((acc: any, r: any) => {
       const date = r.createdAt.toISOString().split('T')[0];
       acc[date] = (acc[date] || 0) + r.total;
       return acc;
@@ -204,7 +204,7 @@ export class DashboardService {
 
     const hourlySales = Array(24).fill(0);
 
-    receipts.forEach((receipt) => {
+    receipts.forEach((receipt: any) => {
       const hour = receipt.createdAt.getHours();
       hourlySales[hour] += receipt.total;
     });

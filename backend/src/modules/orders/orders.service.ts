@@ -105,9 +105,9 @@ export class OrdersService {
       throw new BadRequestException('Invalid status');
     }
 
-    const order = await this.findOne(tenantId, id);
+    const order = (await this.findOne(tenantId, id)) as any;
 
-    order.status = status;
+    order.status = status as any;
 
     if (status === 'paid') {
       order.paidAt = new Date();
@@ -117,7 +117,7 @@ export class OrdersService {
   }
 
   async addItems(tenantId: string, id: string, items: any[]): Promise<Order> {
-    const order = await this.findOne(tenantId, id);
+    const order = (await this.findOne(tenantId, id)) as any;
 
     if (order.status === 'paid' || order.status === 'cancelled') {
       throw new BadRequestException('Cannot add items to paid or cancelled order');
@@ -147,13 +147,13 @@ export class OrdersService {
   }
 
   async cancel(tenantId: string, id: string, reason: string): Promise<Order> {
-    const order = await this.findOne(tenantId, id);
+    const order = (await this.findOne(tenantId, id)) as any;
 
     if (order.status === 'paid') {
       throw new BadRequestException('Cannot cancel paid order');
     }
 
-    order.status = 'cancelled';
+    order.status = 'cancelled' as any;
     order.notes = `${order.notes || ''}\nCancelled: ${reason}`;
 
     return order.save();

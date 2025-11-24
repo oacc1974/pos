@@ -144,7 +144,7 @@ export class UsersService {
   }
 
   async toggleActive(tenantId: string, id: string): Promise<User> {
-    const user = await this.findOne(tenantId, id);
+    const user: any = await this.findOne(tenantId, id);
 
     if (user.role === 'owner') {
       throw new BadRequestException('Cannot deactivate owner');

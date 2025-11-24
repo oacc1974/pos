@@ -109,7 +109,7 @@ export class ProductsService {
   }
 
   async toggleAvailability(tenantId: string, id: string): Promise<Product> {
-    const product = await this.findOne(tenantId, id);
+    const product: any = await this.findOne(tenantId, id);
     product.isAvailable = !product.isAvailable;
     return product.save();
   }

@@ -95,7 +95,7 @@ export class TenantsService {
   }
 
   async toggleActive(id: string): Promise<Tenant> {
-    const tenant = await this.findOne(id);
+    const tenant: any = await this.findOne(id);
     tenant.isActive = !tenant.isActive;
     return tenant.save();
   }
